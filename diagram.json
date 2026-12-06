@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 9.6,
+      "left": -4.76,
+      "attrs": { "env": "micropython-20231005-v1.21.0" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": -3.6, "left": 167, "attrs": { "color": "red" } },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": 12.8, "left": -220, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 72,
+      "left": 133.85,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 92.4,
+      "left": 291.8,
+      "attrs": { "color": "cyan" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 128.75,
+      "left": 201.6,
+      "attrs": { "value": "1000" }
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 211.5, "left": 196.2, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ldr1:GND", "esp:GND.1", "purple", [ "h19.2", "v124.4" ] ],
+    [ "ldr1:VCC", "esp:3V3", "purple", [ "h0" ] ],
+    [ "ldr1:DO", "esp:34", "purple", [ "h28.8", "v28.2" ] ],
+    [ "led1:A", "esp:2", "green", [ "v0" ] ],
+    [ "led1:C", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "esp:GND.2", "green", [ "h-28.8", "v-68.4" ] ],
+    [ "led2:A", "esp:4", "green", [ "v0" ] ],
+    [ "led2:C", "r2:2", "green", [ "h-46.4" ] ],
+    [ "r2:1", "esp:GND.2", "green", [ "h-86.4", "v-86.4" ] ],
+    [ "dht1:GND", "esp:GND.1", "yellow", [ "v28.8", "h-268.8", "v-192" ] ],
+    [ "dht1:SDA", "esp:15", "yellow", [ "v9.6", "h-76.7", "v-153.6" ] ],
+    [ "dht1:VCC", "esp:3V3", "yellow", [ "h-259.2", "v-288" ] ]
+  ],
+  "dependencies": {}
+}
